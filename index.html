@@ -8,7 +8,7 @@
 <body>
 <title>የስልክ ጥገና ትምህርት</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Amharic self-study course in mobile phone repair, from volts and current to tools, fault finding, screens, charging ports, software and first customers. Nineteen lessons open strictly in order: watch a YouTube video or read a guide, write what you remember, pass a quiz, do hands-on practice, then the next unlocks. Includes a repair price calculator and intake form. Blue repair-mat look with drawn tools. Also: learning path, curriculum, ultralearning plan, spaced review.">
+<meta name="claude:search" content="Amharic self-study course in mobile phone repair, from volts and current to tools, fault finding, screens, charging ports, software and first customers. Nineteen lessons open strictly in order: watch a YouTube video or read a guide, write what you remember, pass a quiz, do hands-on practice, then the next unlocks. Finishing all lessons unlocks a downloadable completion certificate. Includes a repair price calculator and intake form. Blue repair-mat look with drawn tools. Also: learning path, curriculum, ultralearning plan, spaced review.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d2e);--ink:light-dark(#10202e,#eaf2f8);--soft:light-dark(#4a5b69,#a9bccb);--mat:light-dark(#1567ac,#0f4f87);--pale:light-dark(#e3f0fb,#13314b);--line:light-dark(#b9cfe1,#2b4c68);--hot:#ffcf33;--link:light-dark(#0d5a9c,#8cc8ff);--bad:light-dark(#b3261e,#ffb0a8)}
@@ -47,6 +47,7 @@ label.o{display:flex;gap:10px;padding:9px 0;min-height:44px;cursor:pointer;max-w
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px;margin-top:18px}
 dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;color:var(--soft)}
 .foot{background:var(--mat);color:#fff}.foot p{margin-top:8px}
+#certificate{border-top:1px solid var(--line)}#cimg{display:block;width:100%;max-width:900px;margin-top:20px}
 #status{font-size:14px;margin-top:12px}
 @media(max-width:820px){.course{grid-template-columns:minmax(0,1fr)}.course nav{order:2}}
 @media(max-width:600px){.mat{grid-template-columns:repeat(3,minmax(0,1fr))}.mat svg{height:120px}}
@@ -75,6 +76,7 @@ IMEI (*#06#)፦
 ፊርማ፦</pre><div class="row"><button id="copy">ቅጹን ገልብጥ</button><span id="cok" role="status"></span></div></div></div></section>
 <section class="band pale"><div class="in"><h2>የሳምንት ዕቅድ</h2><p>በቀን አንድ ሰዓት፣ በሳምንት አምስት ቀን ቢሰሩ ስምንት ሳምንት ገደማ። አንድ ቀን ለቪዲዮና ለጥያቄ፣ ቀጣዩን ቀን ለእጅ ልምምድ።</p><dl class="two" id="plan"></dl></div></section>
 <section class="band"><div class="in"><h2>የአልትራለርኒንግ ዘዴ እዚህ እንዴት ይሰራል</h2><p>የስኮት ያንግ «Ultralearning» መጽሐፍ ዘጠኝ መርሆዎች በእያንዳንዱ ትምህርት ውስጥ ገብተዋል።</p><dl class="two" id="ultra"></dl></div></section>
+<section class="band" id="certificate"><div class="in"><h2>የማጠናቀቂያ ሰርቲፊኬት</h2><p id="cl"></p><div id="cw" hidden><div class="calc"><label>በሰርቲፊኬቱ ላይ የሚጻፈው ሙሉ ስም<input id="cname" type="text" maxlength="40" autocomplete="name"></label></div><img id="cimg" alt="" hidden><div class="row"><button class="main" id="cdl" disabled>ሰርቲፊኬቱን አውርድ</button><span id="cst" role="status"></span></div></div></div></section>
 <footer class="foot band"><div class="in"><h2>ሁልጊዜ የሚጠበቁ ሦስት ህጎች</h2><p>ያበጠ ወይም የተወጋ ባትሪ አይንኩ፣ ቻርጅም አያድርጉ። መጀመሪያ የባትሪውን ገመድ ይንቀሉ። የደንበኛ ስልክ ላይ አይለማመዱ።</p></div></footer>
 <script>
 {
@@ -145,7 +147,7 @@ function lesson(){clearInterval(tick);const l=L[cur],s=get(cur),pr=s.p||[],note=
  step(3,'ያስታወሱትን ይጻፉ','ሳያዩ',!!s.v,`<label for="note">ለማያውቅ ሰው እንደሚያስተምሩ አድርገው በራስዎ ቃል ያብራሩ። ምን? እንዴት? ለምን?</label><textarea id="note" maxlength="4000">${esc(s.note||'')}</textarea><p id="nc" class="alt" role="status"></p>`)+
  step(4,'ጥያቄዎች','ሦስቱም ትክክል መሆን አለባቸው',!!s.v&&(note||s.q),s.q?'<p class="ok">ሦስቱንም በትክክል መልሰዋል።</p>':`<div id="qz">${quiz(cur,'q')}<button id="chk">መልሴን አርም</button></div>`)+
  step(5,'በእጅ ልምምድ','በአሮጌ ስልክ',!!s.q,l.d.map((d,j)=>`<label class="o"><input type="checkbox" data-p="${j}" id="p${j}" ${pr[j]?'checked':''}><span>${d}</span></label>`).join(''))+
- `<div class="row" style="border-top:1px solid var(--line);padding-top:20px">${s.done?(cur<L.length-1?`<button class="main" data-go="${cur+1}">ወደ ትምህርት ${cur+2}</button>`:'<p class="ok">እንኳን ደስ አለዎት! ሙሉ ትምህርቱን ጨርሰዋል።</p>'):`<button class="main" id="fin" ${s.q&&pd?'':'disabled'}>ትምህርቱን ጨርሻለሁ</button>`}</div>`;
+ `<div class="row" style="border-top:1px solid var(--line);padding-top:20px">${s.done?(cur<L.length-1?`<button class="main" data-go="${cur+1}">ወደ ትምህርት ${cur+2}</button>`:'<p class="ok">እንኳን ደስ አለዎት! ሙሉ ትምህርቱን ጨርሰዋል። <a href="#certificate">ሰርቲፊኬትዎን ይውሰዱ</a></p>'):`<button class="main" id="fin" ${s.q&&pd?'':'disabled'}>ትምህርቱን ጨርሻለሁ</button>`}</div>`;
  count();if(s.vt&&!s.v){wait();tick=setInterval(wait,1000)}}
 function wait(){const s=get(cur),r=Math.ceil((WAIT-(Date.now()-(s.vt||0)))/1e3),b=$('seen');if(!b||s.v||!s.vt)return clearInterval(tick);b.disabled=r>0;
  $('wait').textContent=r>0?'ምልክት ማድረጊያው በ'+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')+' ይከፈታል። እስከ መጨረሻ ይከታተሉት።':'ካላለቀ አይቸኩሉ። ሲጨርሱ ይጫኑ።';if(r<=0)clearInterval(tick)}
@@ -153,7 +155,24 @@ function count(){const n=$('note');if(!n)return;const k=MIN-n.value.trim().lengt
 function review(){const d=L.map((_,i)=>i).filter(i=>get(i).done&&get(i).due&&get(i).due<=Date.now());$('review').hidden=!d.length;if(!d.length){$('rev').innerHTML='';return}
  $('rev').innerHTML=`<h2>የዛሬ ክለሳ፦ ${L[d[0]].t}</h2><p>እንዳይረሱት፣ ወደ አዲሱ ትምህርት ከመሄድዎ በፊት ያለ ማየት ይመልሱ። ${d.length>1?'ሌላ '+(d.length-1)+' ክለሳ ይቀራል።':''}</p>${quiz(d[0],'r')}<div class="row"><button id="rchk" data-i="${d[0]}">አርም</button></div>`}
 function side(){$('tools').innerHTML=T.map((g,a)=>`<div><h3>${g[0]}</h3>${g[1].map((x,b)=>`<label class="o"><input type="checkbox" id="t${a}${b}" data-t="${a}${b}" ${S.tools[''+a+b]?'checked':''}><span>${x}</span></label>`).join('')}</div>`).join('')}
-function all(){head();lesson();review();side()}
+const doneN=()=>L.filter((_,i)=>get(i).done).length;let blob=null,cseq=0;
+function fit(g,t,w,size,y,wt){do{g.font=wt+' '+size+'px "Noto Sans Ethiopic","Abyssinica SIL",Nyala,sans-serif';size-=2}while(g.measureText(t).width>w&&size>18);g.fillText(t,800,y)}
+async function cert(){const n=doneN(),ok=n===L.length;$('cw').hidden=!ok;
+ $('cl').textContent=ok?'እንኳን ደስ አለዎት! 19ኙንም ትምህርቶች ጨርሰዋል። ስምዎን ይጻፉ።':'19ኙንም ትምህርቶች ሲጨርሱ ይከፈታል። '+(L.length-n)+' ይቀራል። ይህ የግል ትምህርት ማጠናቀቂያ ነው፣ በመንግሥት ወይም በሙያ ተቋም የተረጋገጠ የሙያ ብቃት ማረጋገጫ አይደለም።';
+ if(!ok)return;const nm=(S.tools.name||'').trim(),q=++cseq;if(document.activeElement!==$('cname'))$('cname').value=S.tools.name||'';
+ $('cdl').disabled=true;if(!nm){$('cimg').hidden=true;return}
+ try{await Promise.all(['400','600','800'].map(w=>document.fonts.load(w+' 40px "Noto Sans Ethiopic"','ሀ')))}catch(e){}
+ if(q!==cseq)return;const c=document.createElement('canvas');c.width=1600;c.height=1130;const g=c.getContext('2d');
+ g.fillStyle='#1567ac';g.fillRect(0,0,1600,1130);g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=2;for(let x=40;x<1600;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,1130);g.moveTo(0,x);g.lineTo(1600,x);g.stroke()}
+ g.fillStyle='#fff';g.fillRect(70,70,1460,990);g.strokeStyle='#ffcf33';g.lineWidth=8;g.strokeRect(96,96,1408,938);
+ g.textAlign='center';g.fillStyle='#10202e';fit(g,'የማጠናቀቂያ ሰርቲፊኬት',1200,68,235,800);fit(g,'ይህ ሰርቲፊኬት የሚገልጸው',1200,30,320,400);
+ g.fillStyle='#1567ac';fit(g,nm,1200,80,440,800);g.fillStyle='#10202e';fit(g,'«የስልክ ጥገና ከሀ እስከ ፐ» የሚለውን የግል ትምህርት ማጠናቀቃቸውን ነው።',1250,34,530,600);
+ fit(g,'19 ትምህርቶች፦ '+P.map(p=>p[0]).join('፣ '),1250,28,600,400);
+ g.fillStyle='#ffcf33';g.beginPath();g.arc(800,735,76,0,7);g.fill();g.strokeStyle='#10202e';g.lineWidth=16;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(766,738);g.lineTo(792,764);g.lineTo(838,708);g.stroke();
+ const d=new Date(Math.max(...L.map((_,i)=>get(i).done)));g.fillStyle='#10202e';fit(g,'የተጠናቀቀበት ቀን (እ.ኤ.አ.)፦ '+[d.getDate(),d.getMonth()+1,d.getFullYear()].join('/'),1200,30,890,600);
+ g.fillStyle='#4a5b69';fit(g,'በራስ የተመዘገበ የግል ትምህርት ነው። የመንግሥት ወይም የሙያ ተቋም ብቃት ማረጋገጫ አይደለም።',1250,24,975,400);
+ const b=await new Promise(z=>c.toBlob(z,'image/png'));if(q!==cseq)return;blob=b;const im=$('cimg');im.src=c.toDataURL('image/png');im.alt='የ'+nm+' የማጠናቀቂያ ሰርቲፊኬት';im.hidden=false;$('cdl').disabled=!b}
+function all(){head();lesson();review();side();cert()}
 function go(i){if(!open(i))return;cur=i;head();lesson();$('lesson').scrollIntoView();$('lesson').focus({preventScroll:true})}
 $('plan').innerHTML=P.map(p=>`<div><dt>${p[1]}፦ ${p[0]}</dt><dd>${p[2]}</dd></div>`).join('');
 $('ultra').innerHTML=U.map(u=>`<div><dt>${u[0]}</dt><dd>${u[1]}</dd></div>`).join('');
@@ -164,12 +183,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');watched
  if(b.dataset.go)return go(+b.dataset.go);
  if(b.id==='seen'){if(!get(cur).vt){$('wait').textContent='መጀመሪያ ከላይ ያለውን ይክፈቱ።';return}up(cur,{v:1});head();lesson();$('note').focus()}
  if(b.id==='chk'&&grade($('qz'),cur,'q')){up(cur,{q:1});lesson();$('p0').focus()}
- if(b.id==='fin'){up(cur,{done:Date.now(),rev:0,due:Date.now()+DAY});head();lesson()}
+ if(b.id==='fin'){up(cur,{done:Date.now(),rev:0,due:Date.now()+DAY});head();lesson();cert()}
  if(b.id==='rchk'){const i=+b.dataset.i,n=get(i).rev||0;if(grade($('rev'),i,'r')){up(i,{rev:n+1,due:n+1<GAP.length?Date.now()+GAP[n+1]*DAY:0});review()}}});
 let nt;$('lesson').addEventListener('input',e=>{if(e.target.id!=='note')return;const i=cur,v=e.target.value,was=(get(i).note||'').trim().length>=MIN,is=v.trim().length>=MIN;S.L[i]={...get(i),note:v,t:Date.now()};local();count();clearTimeout(nt);nt=setTimeout(save,900);
  if(was!==is&&!get(i).q){const p=e.target.selectionStart;lesson();const n=$('note');n.focus();n.setSelectionRange(p,p)}});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(e.target.name==='clear'){up(cur,{f:+e.target.value});$('swap').hidden=e.target.value!=='2'}if(d.p){const p=L[cur].d.map((_,j)=>!!(get(cur).p||[])[j]);p[+d.p]=e.target.checked;up(cur,{p});const f=$('fin');if(f)f.disabled=!(get(cur).q&&p.every(Boolean))}
  if(d.t){S.tools={...S.tools,[d.t]:e.target.checked};S.tt=Date.now();save()}});
+let ct;$('cname').oninput=e=>{S.tools={...S.tools,name:e.target.value};S.tt=Date.now();local();clearTimeout(ct);ct=setTimeout(()=>{save();cert()},500)};
+$('cdl').onclick=async()=>{if(!blob)return;const fn='phone-repair-certificate.png',b=blob;try{if(window.claude){const d=await window.claude.use('downloads');if(!d)throw 0;await d.save({filename:fn,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}$('cst').textContent=''}catch(e){$('cst').textContent='አልወረደም። ሥዕሉን ተጭነው ይዘው ማስቀመጥ ይችላሉ።'}};
 const calc=()=>{const v=[0,1,2,3,4].map(i=>Math.max(0,+$('c'+i).value||0)),b=v[0]+v[1]*v[2]+v[3],t=Math.ceil(b*(1+v[4]/100)/10)*10;$('cp').textContent=t.toLocaleString('en')+' ብር';$('cs').textContent='ከዚህ ውስጥ የእርስዎ የሥራ ክፍያ '+Math.round(v[1]*v[2]).toLocaleString('en')+' ብር ነው።'};
 for(let i=0;i<5;i++)$('c'+i).oninput=calc;calc();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('form').textContent);$('cok').textContent='ተገልብጧል።'}catch(e){$('cok').textContent='አልተገለበጠም። ጽሑፉን መርጠው ይገልብጡ።'}};
