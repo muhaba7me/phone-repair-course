@@ -5,6 +5,11 @@
 ## እንዴት ይከፈታል
 `index.html` ፋይሉን በብራውዘር ይክፈቱ። መጫን ወይም build አያስፈልግም (HTML፣ CSS፣ JavaScript)።
 
+## ሁለት ትምህርቶች / Two courses
+ከላይ ያለው ድሮፕዳውን ይመርጣል፦ **የስልክ ጥገና** ወይም **React Native + Ultralearning** (`#react`)። ሁለተኛው 24 ትምህርቶች አሉት፣ Distraction Tracker አፕ እየሠሩ።
+
+The React Native lessons are in `const RL`, their pictures and games in `const RA`, and the code they show in `const RC`. Texts are `[Amharic, English]` pairs. Progress is saved with the rest, under the keys `r0` to `r23`, so do not reorder lessons that people have already started.
+
 ## ማወቅ ያለብዎት
 - ከClaude ውጪ ሲከፈት ሂደትዎ በዚያው ብራውዘር ብቻ (localStorage) ይቀመጣል።
 - ትምህርቶቹ `index.html` ውስጥ `const L` በሚለው ዝርዝር ውስጥ ናቸው። ቪዲዮ ለመቀየር `v` (ዋና) ወይም `a` (አማራጭ) ይቀይሩ።
