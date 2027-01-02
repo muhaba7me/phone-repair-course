@@ -1,0 +1,473 @@
+<title>Backend command reference</title>
+<meta name="claude:search" content="A searchable cheat sheet of everyday backend developer commands for Go and PostgreSQL, with a copy button on every command. Covers terminal, Go, Git and GitHub, PostgreSQL, migrations, Docker, API testing with curl, security, troubleshooting and deployment. PowerShell-first with Linux equivalents, organised beginner to advanced, with workflows and a quick cheat sheet. Like a developer command handbook or dotfiles reference.">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f7f9;--panel:#ffffff;--ink:#10151c;--muted:#5a6573;--line:#e2e6eb;--code-bg:#0d1117;--code-ink:#e6edf3;--accent:#0a7d5a;--accent-ink:#065f46;--warn:#b42318;--chip:#eef1f4;
+  --lv1bg:#dcfce7;--lv1ink:#065f46;--lv2bg:#dbeafe;--lv2ink:#1d4ed8;--lv3bg:#fae8ff;--lv3ink:#9333ea;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0f14;--panel:#121821;--ink:#e7edf3;--muted:#8a97a6;--line:#222c38;--code-bg:#05080c;--code-ink:#d7e2ee;--accent:#34d399;--accent-ink:#6ee7b7;--warn:#fca5a5;--chip:#182230;--lv1bg:#0f2e22;--lv1ink:#6ee7b7;--lv2bg:#112036;--lv2ink:#93c5fd;--lv3bg:#2a1633;--lv3ink:#e0a8ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0f14;--panel:#121821;--ink:#e7edf3;--muted:#8a97a6;--line:#222c38;--code-bg:#05080c;--code-ink:#d7e2ee;--accent:#34d399;--accent-ink:#6ee7b7;--warn:#fca5a5;--chip:#182230;--lv1bg:#0f2e22;--lv1ink:#6ee7b7;--lv2bg:#112036;--lv2ink:#93c5fd;--lv3bg:#2a1633;--lv3ink:#e0a8ff}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+code,kbd,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--accent-ink)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(4vw,14px) 10px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+h1{font-size:19px;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.search{display:block;width:100%;min-height:46px;padding:10px 14px;font-size:16px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px}
+.search:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.search::placeholder{color:var(--muted);opacity:1}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 12.5px/1 inherit;padding:8px 11px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#04130d}
+.count{color:var(--muted);font-size:12px;margin-left:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(4vw,14px);position:sticky;top:0;background:var(--bg)}
+nav button{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 12.5px/1 inherit;cursor:pointer;min-height:34px}
+nav button[aria-pressed=true]{background:var(--accent);color:#04130d;border-color:var(--accent)}
+main{padding:4px max(4vw,14px) 64px;max-width:980px;margin:0 auto}
+.cat-h{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;margin:10px 0}
+.meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.lv{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:5px}
+.lv1{background:var(--lv1bg);color:var(--lv1ink)}
+.lv2{background:var(--lv2bg);color:var(--lv2ink)}
+.lv3{background:var(--lv3bg);color:var(--lv3ink)}
+.star{color:#f5b301;font-size:14px}
+.star[hidden]{display:none}
+.codewrap{position:relative;background:var(--code-bg);border-radius:9px;overflow:hidden}
+.codewrap pre{margin:0;padding:12px 56px 12px 14px;overflow-x:auto;color:var(--code-ink);font-size:13.5px;line-height:1.55;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;appearance:none;border:1px solid #2a3949;background:#0f1722;color:#9fb2c6;border-radius:7px;padding:6px 9px;font:600 11px/1 inherit;cursor:pointer;min-height:30px}
+.copy:hover{color:#fff;border-color:#3a4c60}
+.copy.ok{color:#34d399;border-color:#1f6b4f}
+.purpose{margin:9px 2px 0;font-size:14px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent-ink);font-size:12.5px;font-weight:600;list-style:none;padding:4px 2px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ details";}
+details[open] summary::before{content:"− hide";}
+.fields{margin:6px 2px 2px;font-size:13.5px}
+.fields div{margin:5px 0}
+.k{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.fields .warn .k{color:var(--warn)}
+.fields code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.exwrap{margin-top:6px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.flow h3{margin:0 0 4px;font-size:15px}
+.flow p.fd{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.step{display:flex;gap:10px;margin:8px 0}
+.step .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#04130d;font:800 11px/22px inherit;text-align:center}
+.step .sc{flex:1;min-width:0}
+.step .st{font-size:13px;margin:0 0 4px}
+.cheat table{width:100%;border-collapse:collapse;font-size:13px}
+.cheat td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.cheat td:first-child{width:50%}
+.cheat .mono{color:var(--accent-ink);font-size:12.5px}
+.hint{color:var(--muted);font-size:12px;margin:2px 0 0}
+@media(max-width:560px){.count{width:100%;margin:2px 0 0;order:5}}
+</style>
+
+<header>
+  <h1>Backend command reference</h1>
+  <p class="sub">Go · PostgreSQL · everyday commands, every one copyable</p>
+  <input id="q" class="search" type="search" inputmode="search" placeholder="Search commands — e.g. 'kill port', 'migrate', 'pg_dump', 'branch'…" aria-label="Search commands">
+  <div class="ctrls">
+    <div class="seg" id="os" role="group" aria-label="Operating system">
+      <button data-os="ps" aria-pressed="true">PowerShell</button>
+      <button data-os="linux" aria-pressed="false">Linux / macOS</button>
+    </div>
+    <div class="seg" id="lvf" role="group" aria-label="Level">
+      <button data-lv="0" aria-pressed="true">All</button>
+      <button data-lv="1" aria-pressed="false">Everyday</button>
+      <button data-lv="2" aria-pressed="false">Intermediate</button>
+      <button data-lv="3" aria-pressed="false">Advanced</button>
+    </div>
+    <div class="seg" id="memf" role="group" aria-label="Memorize filter">
+      <button data-mem="0" aria-pressed="true">All</button>
+      <button data-mem="1" aria-pressed="false">★ Memorize</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+{
+const CATS=[
+ ["A","Terminal & OS"],["B","Go development"],["C","Git & GitHub"],["D","PostgreSQL"],
+ ["E","Database migrations"],["F","Docker & infrastructure"],["G","API testing"],
+ ["H","Security & config"],["I","Troubleshooting"],["J","Deployment & production"],
+ ["W","Workflows"],["Z","Quick cheat sheet"]
+];
+// c = command (PowerShell / default); l = Linux/macOS equivalent (optional)
+// d purpose/when · r expected result · f flags · ex example · w caution · rel related · lv level · m memorize
+const CMD=[
+// ---------------- A. Terminal & OS ----------------
+{cat:"A",c:"Get-Location",l:"pwd",d:"Print the directory you are currently in.",lv:1,m:true,rel:"cd, Get-ChildItem"},
+{cat:"A",c:"Get-ChildItem",l:"ls -lah",d:"List files and folders in the current directory.",f:"-Force shows hidden files (PS); -lah = long, all, human sizes (Linux).",lv:1,m:true},
+{cat:"A",c:"cd path\\to\\dir",l:"cd path/to/dir",d:"Change directory. 'cd ..' goes up one level.",r:"Your prompt now points at the new folder.",lv:1,m:true},
+{cat:"A",c:"New-Item -ItemType Directory app",l:"mkdir -p app/cmd",d:"Create a new folder (and parents with -p on Linux).",lv:1,m:true,rel:"New-Item (file)"},
+{cat:"A",c:'New-Item -ItemType File main.go',l:"touch main.go",d:"Create an empty file.",lv:1},
+{cat:"A",c:"Copy-Item a.go b.go",l:"cp a.go b.go",d:"Copy a file. Add -Recurse / -r to copy a folder.",lv:1},
+{cat:"A",c:"Move-Item a.go internal\\",l:"mv a.go internal/",d:"Move or rename a file or folder.",lv:1},
+{cat:"A",c:"Remove-Item file.go",l:"rm file.go",d:"Delete a file. Folder: -Recurse / -r -f.",w:"Destructive and usually NOT sent to the Recycle Bin/Trash — it is gone. Double-check the path before pressing Enter.",lv:1,m:true},
+{cat:"A",c:'Get-ChildItem -Recurse -Filter *.go',l:'find . -name "*.go"',d:"Find files by name/pattern anywhere under the current folder.",lv:2},
+{cat:"A",c:'Select-String -Path *.go -Pattern "TODO"',l:'grep -rn "TODO" .',d:"Search inside files for text. -rn = recursive + line numbers.",lv:2,m:true,rel:"find"},
+{cat:"A",c:"Get-Content app.log -Tail 50 -Wait",l:"tail -f -n 50 app.log",d:"Watch a log file live, starting with the last 50 lines.",lv:2,m:true},
+{cat:"A",c:"$env:DATABASE_URL",l:"echo $DATABASE_URL",d:"Read an environment variable in the current shell.",lv:1,m:true,rel:"set variable"},
+{cat:"A",c:'$env:PORT="8080"',l:'export PORT=8080',d:"Set an environment variable for THIS shell session only.",r:"The variable is visible to programs you start from this shell.",w:"Not permanent — it disappears when you close the terminal. Use a .env file or system settings for persistence.",lv:1,m:true},
+{cat:"A",c:"Get-Process | Sort-Object CPU -Descending | Select -First 10",l:"ps aux --sort=-%cpu | head",d:"See which processes are running and which use the most CPU.",lv:2,rel:"Stop-Process"},
+{cat:"A",c:"Stop-Process -Id 1234",l:"kill 1234",d:"Stop a process by its PID. Use -Force / kill -9 if it ignores you.",w:"kill -9 / -Force gives no chance to clean up — data in memory can be lost. Try a normal stop first.",lv:2,m:true},
+{cat:"A",c:"Get-NetTCPConnection -LocalPort 8080",l:"lsof -i :8080",d:"Find which process is holding a port (the classic 'address already in use').",lv:2,m:true,rel:"Stop-Process, netstat"},
+{cat:"A",c:"netstat -ano | findstr :8080",l:"ss -ltnp | grep 8080",d:"List listening ports and the PID using each.",lv:2},
+{cat:"A",c:"Test-NetConnection db.host.com -Port 5432",l:"nc -zv db.host.com 5432",d:"Check whether you can reach a host:port (network/firewall diagnosis).",lv:2,m:true,rel:"ping, curl"},
+{cat:"A",c:"Get-Command go",l:"which go",d:"Show the full path of an executable — confirms it is installed and on PATH.",lv:1},
+
+// ---------------- B. Go development ----------------
+{cat:"B",c:"go version",d:"Print the installed Go version.",lv:1,m:true},
+{cat:"B",c:"go env",d:"Show Go's environment (GOPATH, GOPROXY, GOOS, GOARCH…). Add a name to read one.",ex:"go env GOPROXY",lv:2,rel:"go env -w"},
+{cat:"B",c:"go mod init github.com/you/app",d:"Start a new module — creates go.mod. Use your real repo path.",r:"A go.mod file appears with your module path and Go version.",lv:1,m:true,rel:"go mod tidy"},
+{cat:"B",c:"go mod tidy",d:"Add missing and remove unused dependencies; sync go.mod/go.sum.",when:"Run after adding/removing imports, and whenever deps look wrong.",lv:1,m:true},
+{cat:"B",c:"go get github.com/jackc/pgx/v5",d:"Add or upgrade a dependency. Add @latest or @v5.5.0 to pin a version.",lv:1,m:true,rel:"go get -u"},
+{cat:"B",c:"go get -u ./...",d:"Update dependencies to newer minor/patch versions.",w:"Can pull breaking changes in. Review go.mod diff and run your tests after.",lv:2},
+{cat:"B",c:"go run .",d:"Compile and run the current package in one step, without keeping a binary.",when:"Fast inner loop while developing.",lv:1,m:true,rel:"go build, air"},
+{cat:"B",c:"go build -o bin/app ./cmd/server",d:"Compile to a binary at the given path.",f:'-o sets the output file; end with the package/dir to build.',lv:1,m:true},
+{cat:"B",c:"gofmt -w .",l:"go fmt ./...",d:"Auto-format all Go code to the standard style.",when:"Before every commit — formatting is not a matter of taste in Go.",lv:1,m:true},
+{cat:"B",c:"go vet ./...",d:"Static analysis that catches likely bugs the compiler allows (bad Printf verbs, etc.).",lv:2,m:true,rel:"golangci-lint"},
+{cat:"B",c:"golangci-lint run",d:"Run many linters at once (needs the golangci-lint tool installed).",rel:"go vet",lv:3},
+{cat:"B",c:"go test ./...",d:"Run every test in the module.",r:"ok / FAIL per package with timings.",lv:1,m:true,rel:"-run, -v, -cover, -race"},
+{cat:"B",c:'go test -run TestCreateVisit -v ./internal/clinic',d:"Run one test (or a regex of tests) with verbose output.",lv:2},
+{cat:"B",c:"go test -race -cover ./...",d:"Run tests with the data-race detector and coverage percentages.",when:"Before shipping anything concurrent.",lv:2,m:true},
+{cat:"B",c:"go test -bench=. -benchmem ./...",d:"Run benchmarks and report allocations.",lv:3},
+{cat:"B",c:"dlv debug ./cmd/server",d:"Start the Delve debugger (breakpoints, stepping). Needs Delve installed.",lv:3,rel:"go install delve"},
+{cat:"B",c:"go doc net/http Server",d:"Read docs for a package or symbol from the terminal.",ex:"go doc fmt.Sprintf",lv:2},
+{cat:"B",c:"air",d:"Live-reload the server on file changes (needs the Air tool + .air.toml).",rel:"go install air",when:"Tight edit-run loop for web handlers.",lv:2,m:true},
+{cat:"B",c:"go install github.com/air-verse/air@latest",d:"Install a Go CLI tool into your GOBIN so you can run it by name.",ex:"go install github.com/go-delve/delve/cmd/dlv@latest",lv:2},
+
+// ---------------- C. Git & GitHub ----------------
+{cat:"C",c:"git init",d:"Turn the current folder into a Git repository.",lv:1,m:true},
+{cat:"C",c:'git config --global user.name "Your Name"',d:"Set the name attached to your commits (once per machine).",ex:'git config --global user.email "you@example.com"',lv:1,m:true},
+{cat:"C",c:"gh auth login",d:"Authenticate the GitHub CLI (and Git) with your GitHub account.",when:"First-time setup on a machine; replaces pasting tokens.",lv:1,m:true,rel:"gh repo create"},
+{cat:"C",c:"git remote add origin https://github.com/you/app.git",d:"Link your local repo to a remote named 'origin'.",rel:"git remote set-url, git remote -v",lv:1,m:true},
+{cat:"C",c:"git remote set-url origin <url>",d:"Change the remote URL (e.g. switch HTTPS↔SSH or repo moved).",lv:2},
+{cat:"C",c:"git clone https://github.com/you/app.git",d:"Download a remote repo and its history.",lv:1,m:true},
+{cat:"C",c:"git status",d:"Show what's staged, changed, and untracked.",when:"Constantly — before add, commit, switch.",lv:1,m:true},
+{cat:"C",c:"git switch -c feature/login",l:"git checkout -b feature/login",d:"Create a new branch and switch to it.",rel:"git switch main",lv:1,m:true},
+{cat:"C",c:"git add .",d:"Stage all changes for the next commit. Use 'git add file' to stage one.",w:"'git add .' can stage files you didn't mean to (secrets, build output). Check git status first and keep a good .gitignore.",lv:1,m:true},
+{cat:"C",c:'git commit -m "Add patient search endpoint"',d:"Record staged changes with a message.",f:"-am stages tracked files and commits in one step.",lv:1,m:true},
+{cat:"C",c:"git push -u origin feature/login",d:"Push a branch and set it to track origin (first push). Later just 'git push'.",lv:1,m:true},
+{cat:"C",c:"git pull",d:"Fetch and merge the latest from the remote into your branch.",rel:"git fetch",lv:1,m:true},
+{cat:"C",c:"git fetch --all --prune",d:"Download remote changes without merging; drop deleted remote branches.",lv:2},
+{cat:"C",c:"git merge main",d:"Merge another branch into your current one.",w:"May create conflicts — Git marks them in the files; fix, 'git add', then commit.",lv:2,rel:"git rebase"},
+{cat:"C",c:"git log --oneline --graph --decorate -20",d:"Compact, visual commit history.",lv:2,m:true},
+{cat:"C",c:"git diff",d:"Show unstaged changes. 'git diff --staged' shows what will be committed.",lv:1,m:true},
+{cat:"C",c:"git restore file.go",d:"Discard unstaged changes to a file (undo your edits).",w:"Throws away your uncommitted edits to that file permanently.",lv:2,m:true,rel:"git restore --staged"},
+{cat:"C",c:"git restore --staged file.go",d:"Unstage a file but keep your edits (undo 'git add').",lv:2},
+{cat:"C",c:"git reset --soft HEAD~1",d:"Undo the last commit but keep the changes staged.",w:"--hard instead of --soft DELETES the changes too. Never --hard unless you're sure.",lv:2,m:true,rel:"git revert"},
+{cat:"C",c:'git revert <commit>',d:"Safely undo a commit by making a new, opposite commit — safe on shared branches.",lv:2},
+{cat:"C",c:"git stash",d:"Shelve your current changes to get a clean tree; bring them back with 'git stash pop'.",lv:2,m:true},
+{cat:"C",c:'git tag -a v1.0.0 -m "First release"',d:"Create an annotated version tag; push with 'git push --tags'.",lv:2,rel:"gh release create"},
+{cat:"C",c:"gh repo create app --private --source=. --push",d:"Create a GitHub repo from the current folder and push it in one command.",lv:2,m:true},
+{cat:"C",c:'gh pr create --fill',d:"Open a pull request for the current branch.",rel:"gh pr list, gh pr checkout",lv:2,m:true},
+{cat:"C",c:"gh pr checkout 42",d:"Check out someone's PR locally by its number to test it.",lv:2},
+{cat:"C",c:"gh issue list",d:"List issues from the terminal. 'gh issue create' opens a new one.",lv:3},
+
+// ---------------- D. PostgreSQL ----------------
+{cat:"D",c:"psql -U postgres -h localhost -d clinic",d:"Connect to a database with psql. Prompts for the password.",r:"You get the 'clinic=#' prompt.",lv:1,m:true,rel:"\\l, \\dt"},
+{cat:"D",c:"Get-Service postgresql*",l:"sudo systemctl status postgresql",d:"Check whether the PostgreSQL service is running.",rel:"Start-Service / systemctl start",lv:2},
+{cat:"D",c:"Start-Service postgresql-x64-16",l:"sudo systemctl start postgresql",d:"Start the PostgreSQL service. Swap start→stop to stop it.",lv:2,m:true},
+{cat:"D",c:"createdb -U postgres clinic",d:"Create a database from the shell. Or run CREATE DATABASE clinic; in psql.",lv:1,m:true,rel:"dropdb"},
+{cat:"D",c:"dropdb -U postgres clinic",d:"Delete a database and everything in it.",w:"Irreversible. Every table and row in that database is destroyed. Back up first (pg_dump).",lv:2},
+{cat:"D",c:"CREATE USER clinic_app WITH PASSWORD 'secret';",d:"Create a database login role (run inside psql).",w:"Don't reuse this password anywhere else; keep it in .env, not in code.",lv:2,m:true,rel:"GRANT"},
+{cat:"D",c:"GRANT ALL PRIVILEGES ON DATABASE clinic TO clinic_app;",d:"Give a role rights on a database. REVOKE … removes them.",lv:2,rel:"REVOKE"},
+{cat:"D",c:"\\l",d:"psql: list all databases.",lv:1,m:true},
+{cat:"D",c:"\\dt",d:"psql: list tables in the current database. \\d tablename describes one table.",lv:1,m:true,rel:"\\d, \\di, \\dn"},
+{cat:"D",c:"\\d patients",d:"psql: show a table's columns, types, indexes and constraints.",lv:1,m:true},
+{cat:"D",c:"SELECT * FROM patients LIMIT 20;",d:"Read rows. Always LIMIT while exploring.",lv:1,m:true},
+{cat:"D",c:"UPDATE patients SET phone='0911…' WHERE id=7;",d:"Change existing rows.",w:"An UPDATE or DELETE with no WHERE changes/erases EVERY row. Write the WHERE first, then the SET. Wrap risky changes in BEGIN … COMMIT.",lv:1,m:true,rel:"DELETE, BEGIN"},
+{cat:"D",c:"DELETE FROM visits WHERE id=99;",d:"Remove rows matching the WHERE clause.",w:"No undo without a backup. Select first to confirm which rows match.",lv:1},
+{cat:"D",c:'\\copy (SELECT * FROM patients) TO \'out.csv\' CSV HEADER',d:"Export query results to a CSV on YOUR machine (client-side).",rel:"\\copy … FROM (import)",lv:2,m:true},
+{cat:"D",c:'\\copy patients FROM \'in.csv\' CSV HEADER',d:"Import a CSV into a table.",lv:2},
+{cat:"D",c:"pg_dump -U postgres -d clinic -Fc -f clinic.dump",d:"Back up a whole database to a custom-format file.",f:"-Fc = compressed custom format (restore with pg_restore). Use plain -f clinic.sql for a text dump.",lv:2,m:true,rel:"pg_restore"},
+{cat:"D",c:"pg_restore -U postgres -d clinic --clean clinic.dump",d:"Restore a -Fc dump into a database.",w:"--clean DROPS existing objects before restoring. Restore into a fresh/empty DB unless you mean to replace.",lv:2,m:true},
+{cat:"D",c:"SELECT * FROM pg_stat_activity;",d:"See active connections and the query each is running.",when:"Diagnosing 'too many connections' or a stuck query.",lv:2,rel:"pg_terminate_backend"},
+{cat:"D",c:"SELECT pg_terminate_backend(PID);",d:"Kill a stuck/runaway query by its PID from pg_stat_activity.",w:"Cancels that session's work. Prefer pg_cancel_backend(pid) first (gentler).",lv:3},
+{cat:"D",c:"EXPLAIN ANALYZE SELECT …;",d:"Show the query plan and real timing — find slow queries and missing indexes.",lv:3,m:true,rel:"CREATE INDEX"},
+{cat:"D",c:"CREATE INDEX idx_visits_patient ON visits(patient_id);",d:"Add an index to speed up lookups/joins on a column.",w:"Indexes speed reads but slow writes and use disk. Add them for real query patterns, not by guessing. CREATE INDEX CONCURRENTLY avoids locking a busy table.",lv:3},
+{cat:"D",c:"BEGIN;  …  COMMIT;",d:"Run several statements as one all-or-nothing transaction; ROLLBACK to abort.",when:"Any multi-step change that must not half-apply (e.g. bill + stock).",lv:2,m:true,rel:"ROLLBACK"},
+
+// ---------------- E. Migrations ----------------
+{cat:"E",c:"go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest",d:"Install golang-migrate CLI.",rel:"goose",lv:2},
+{cat:"E",c:"migrate create -ext sql -dir db/migrations -seq create_patients",d:"Create an up/down SQL migration pair.",r:"Two files: NNNN_create_patients.up.sql and .down.sql.",lv:2,m:true},
+{cat:"E",c:'migrate -path db/migrations -database "$env:DATABASE_URL" up',d:"Apply all pending migrations.",l:'migrate -path db/migrations -database "$DATABASE_URL" up',lv:2,m:true,rel:"down, version"},
+{cat:"E",c:'migrate -path db/migrations -database "$env:DATABASE_URL" down 1',d:"Roll back the last migration (down N = N steps).",w:"Rolling back can drop columns/tables and lose data. Check the .down.sql before running in anything but dev.",lv:2},
+{cat:"E",c:'migrate -path db/migrations -database "$env:DATABASE_URL" version',d:"Show the current migration version.",lv:2},
+{cat:"E",c:'migrate -path db/migrations -database "$env:DATABASE_URL" force 3',d:"Clear a 'dirty' state after a failed migration by forcing the version.",w:"force does NOT run SQL — it only rewrites the version record. First fix the DB by hand to match version N, then force N.",lv:3,m:true},
+{cat:"E",c:"goose -dir db/migrations postgres \"$env:DATABASE_URL\" up",d:"Goose alternative: apply migrations. goose … down rolls back one; goose … status shows state.",rel:"goose create",lv:2},
+{cat:"E",c:"goose -dir db/migrations create add_index sql",d:"Goose: create a new timestamped migration file.",lv:2},
+{cat:"E",c:"pg_dump -s -U postgres -d clinic -f schema.sql",d:"Dump the schema only (no data) to compare against your models/migrations.",f:"-s = schema only. Diff this against a fresh migrate-up DB to catch drift.",lv:3,m:true},
+
+// ---------------- F. Docker ----------------
+{cat:"F",c:"docker version",d:"Confirm Docker is installed and the daemon is running.",lv:1,m:true,rel:"docker info"},
+{cat:"F",c:"docker build -t clinic:dev .",d:"Build an image from the Dockerfile in the current folder and tag it.",lv:1,m:true},
+{cat:"F",c:"docker run --rm -p 8080:8080 -e DATABASE_URL=$env:DATABASE_URL clinic:dev",d:"Run a container, map a port, pass env, and auto-remove on exit.",f:"-d detached · -p host:container · -e VAR=val · --name · -v vol:/path · --rm clean up.",lv:1,m:true},
+{cat:"F",c:"docker ps",d:"List running containers. 'docker ps -a' includes stopped ones.",lv:1,m:true},
+{cat:"F",c:"docker logs -f clinic",d:"Stream a container's logs (-f = follow).",lv:1,m:true},
+{cat:"F",c:"docker exec -it clinic sh",d:"Open a shell inside a running container to poke around.",lv:2,m:true},
+{cat:"F",c:"docker stop clinic; docker rm clinic",d:"Stop then remove a container. 'docker rmi image' removes an image.",lv:2},
+{cat:"F",c:"docker compose up -d",d:"Build/start all services (app + db) from docker-compose.yml in the background.",r:"API and Postgres come up together on a shared network.",lv:1,m:true,rel:"compose down, logs, ps"},
+{cat:"F",c:"docker compose down",d:"Stop and remove the compose stack. Add -v to also delete named volumes.",w:"-v deletes volumes — that wipes your database data. Omit -v to keep data.",lv:1,m:true},
+{cat:"F",c:"docker compose logs -f api",d:"Follow logs for one compose service.",lv:2},
+{cat:"F",c:"docker compose exec db psql -U postgres -d clinic",d:"Open psql inside the compose db container.",when:"Inspect the containerised database without installing psql locally.",lv:2,m:true},
+{cat:"F",c:"docker volume ls",d:"List volumes (where container data persists). 'docker network ls' lists networks.",lv:2},
+{cat:"F",c:"docker compose ps",d:"Show status of the services in the current compose project.",lv:1},
+{cat:"F",c:"docker system prune -a",d:"Reclaim disk by deleting unused containers, networks and images.",w:"-a removes ALL images not in use by a running container — you'll re-pull/rebuild. Never run on a server with images you can't rebuild.",lv:3},
+
+// ---------------- G. API testing ----------------
+{cat:"G",c:"curl http://localhost:8080/patients",d:"Send a GET request and print the body.",lv:1,m:true,rel:"-i, -v, -w"},
+{cat:"G",c:"curl -i http://localhost:8080/healthz",d:"Show response status line and headers with the body (-i).",lv:1,m:true},
+{cat:"G",c:'curl -X POST http://localhost:8080/patients -H "Content-Type: application/json" -d \'{"name":"Abebe","phone":"0911000000"}\'',d:"POST JSON. -d sends the body; the header tells the server it's JSON.",lv:1,m:true,rel:"PUT, PATCH"},
+{cat:"G",c:'curl -X PUT http://localhost:8080/patients/7 -H "Content-Type: application/json" -d \'{"phone":"0922…"}\'',d:"Replace/update a resource. Use -X PATCH for a partial update, -X DELETE to remove.",lv:2},
+{cat:"G",c:'curl -H "Authorization: Bearer $env:TOKEN" http://localhost:8080/me',d:"Send an auth token on a protected endpoint.",lv:1,m:true},
+{cat:"G",c:'curl -c cookies.txt -b cookies.txt …',d:"Save (-c) and send (-b) cookies across requests — for session-based auth.",lv:2},
+{cat:"G",c:'curl -w "\\n%{http_code}\\n" -o NUL -s http://localhost:8080/x',l:'curl -w "\\n%{http_code}\\n" -o /dev/null -s URL',d:"Print just the HTTP status code (handy in scripts).",lv:2,m:true},
+{cat:"G",c:'curl -v -X OPTIONS http://localhost:8080/patients -H "Origin: http://site" -H "Access-Control-Request-Method: POST"',d:"Debug CORS by sending the browser's preflight and reading Access-Control-* headers.",when:"When the browser says 'blocked by CORS policy'.",lv:3,m:true},
+{cat:"G",c:'curl -F "file=@report.pdf" http://localhost:8080/upload',d:"Test a multipart file upload. @ reads a local file.",lv:2},
+{cat:"G",c:"http GET :8080/patients",d:"HTTPie alternative — friendlier output than curl (needs HTTPie installed). Postman is the GUI option.",lv:3},
+
+// ---------------- H. Security & config ----------------
+{cat:"H",c:'"DATABASE_URL=postgres://clinic_app:secret@localhost:5432/clinic" | Out-File -Encoding utf8 .env',l:'echo "DATABASE_URL=postgres://..." >> .env',d:"Keep config/secrets in a .env file the app loads at startup.",lv:1,m:true,rel:"gitignore .env"},
+{cat:"H",c:'"`n.env" | Add-Content .gitignore',l:'echo ".env" >> .gitignore',d:"Make sure .env is git-ignored so secrets never reach GitHub.",when:"Do this BEFORE your first commit.",w:"If .env was already committed, ignoring it now is not enough — it stays in history. See 'remove a secret from history'.",lv:1,m:true},
+{cat:"H",c:"Copy-Item .env .env.example",l:"cp .env .env.example",d:"Commit a .env.example with dummy values so teammates know what to set. Then blank the real values in it.",lv:1,m:true},
+{cat:"H",c:'[Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))',l:"openssl rand -base64 32",d:"Generate a strong random secret (e.g. for JWT_SECRET).",lv:2,m:true},
+{cat:"H",c:"$env:JWT_SECRET",l:"echo $JWT_SECRET",d:"JWT config lives in env, never in code. The app reads the secret at startup and fails fast if it's missing.",lv:2},
+{cat:"H",c:"openssl s_client -connect clinic.com:443 -servername clinic.com",d:"Inspect a server's TLS certificate (issuer, validity, chain).",rel:"curl -v",lv:3},
+{cat:"H",c:"curl -v https://clinic.com 2>&1 | Select-String 'expire|subject|issuer'",d:"Quick TLS/HTTPS check via curl's verbose handshake output.",lv:3},
+{cat:"H",c:"git rm --cached .env",d:"Stop tracking a file that was committed by mistake (keeps the local copy).",w:"The secret is still in past commits. Rotate the secret immediately, and scrub history with git filter-repo or BFG if the repo is public.",lv:3,m:true},
+
+// ---------------- I. Troubleshooting ----------------
+{cat:"I",c:"Get-NetTCPConnection -LocalPort 8080 | Select OwningProcess",l:"lsof -i :8080",d:"PROBLEM: 'address already in use' / 'bind: address already in use'. Find the PID on the port, then stop it.",ex:"Stop-Process -Id <pid>   #  kill <pid>",lv:2,m:true},
+{cat:"I",c:"Test-NetConnection localhost -Port 5432",l:"pg_isready -h localhost -p 5432",d:"PROBLEM: 'connection refused' to Postgres. Check the DB is running and reachable, and that host/port in DATABASE_URL are right.",w:"In Docker, 'localhost' inside the app container is the container itself — use the db service name as the host.",lv:2,m:true},
+{cat:"I",c:"psql \"$env:DATABASE_URL\" -c \"SELECT 1;\"",d:"PROBLEM: auth failed / wrong DB. Test the exact DATABASE_URL the app uses. 'SELECT 1' proves login + connectivity.",lv:2},
+{cat:"I",c:'migrate … force <previous_version>',d:"PROBLEM: migration failed and DB is 'dirty'. Fix the schema by hand to match a clean version, then force that version and re-run up.",w:"force only rewrites the version marker — align the real schema first.",lv:3,m:true},
+{cat:"I",c:"go clean -modcache; go mod tidy",d:"PROBLEM: dependency errors (checksum mismatch, missing module). Clear the module cache and re-resolve.",rel:"GOPROXY",lv:2},
+{cat:"I",c:"go build ./... 2>&1",d:"PROBLEM: build fails. Build everything to see the first real error — fix the top one; later errors are often cascades.",lv:1},
+{cat:"I",c:"docker compose down; docker compose up --build",d:"PROBLEM: container networking / stale image. Rebuild and recreate the stack; services reach each other by service name on the compose network.",lv:2},
+{cat:"I",c:"icacls file",l:"ls -l file  →  chmod 600 file",d:"PROBLEM: permission denied. Inspect/fix file permissions (e.g. a key or .env must be readable by the app user).",lv:2},
+{cat:"I",c:"Get-Process app; docker stats",l:"top  /  docker stats",d:"PROBLEM: app slow or killed. Check memory/CPU; OOM-kills show as exit code 137 in containers.",lv:2},
+{cat:"I",c:"— HTTP status map —",d:"400 bad request (client sent junk) · 401 not authenticated · 403 authenticated but not allowed · 404 not found/route wrong · 409 conflict (duplicate) · 422 validation · 429 rate limited · 500 server bug (read YOUR logs) · 502/503 upstream/proxy down.",lv:1,m:true},
+
+// ---------------- J. Deployment & production ----------------
+{cat:"J",c:'$env:CGO_ENABLED=0; go build -ldflags "-s -w" -o bin/app ./cmd/server',l:'CGO_ENABLED=0 go build -ldflags "-s -w" -o bin/app ./cmd/server',d:"Build a small, static production binary (no libc dependency, stripped).",f:"-s -w strip debug info; CGO_ENABLED=0 makes it static. Set GOOS/GOARCH to cross-compile.",lv:2,m:true},
+{cat:"J",c:'$env:GOOS="linux"; $env:GOARCH="amd64"; go build -o app ./cmd/server',d:"Cross-compile for a Linux server from any machine.",lv:2,m:true},
+{cat:"J",c:"sudo systemctl enable --now clinic",d:"Run the app as a service that starts on boot and restarts on crash (after writing a unit file). On Windows use nssm or a Scheduled Task.",rel:"journalctl -u clinic -f",lv:2,m:true},
+{cat:"J",c:"journalctl -u clinic -f",d:"Follow a systemd service's logs live.",lv:2},
+{cat:"J",c:"caddy reverse-proxy --from clinic.com --to :8080",d:"Put Caddy in front of the app with automatic HTTPS (terminates TLS, forwards to your port).",when:"Simplest production HTTPS. nginx is the alternative.",lv:2,m:true,rel:"certbot"},
+{cat:"J",c:"sudo certbot --nginx -d clinic.com",d:"Get/renew a free Let's Encrypt certificate for nginx.",lv:3},
+{cat:"J",c:'0 2 * * * pg_dump -Fc clinic -f /backups/clinic-$(date +\\%F).dump',d:"Schedule a nightly database backup via cron (2am). On Windows use Task Scheduler.",w:"A backup you've never restored is a guess. Test a restore into a scratch DB regularly.",lv:2,m:true},
+{cat:"J",c:"curl -fsS http://localhost:8080/healthz",d:"Hit the health endpoint — returns non-zero on failure (-f) for use in monitors and load balancers.",lv:2,m:true},
+{cat:"J",c:"git pull; go build -o bin/app ./cmd/server; sudo systemctl restart clinic",d:"Simple deploy: pull, rebuild, restart the service.",rel:"rollback",lv:2,m:true},
+{cat:"J",c:"git checkout <previous-tag>; go build -o bin/app ./cmd/server; sudo systemctl restart clinic",d:"ROLLBACK: redeploy the previous known-good tag.",when:"When a deploy breaks production — roll back first, debug after.",w:"If a migration ran, you may also need to roll that back — test down migrations before you need them.",lv:2,m:true}
+];
+
+// ---------------- Workflows ----------------
+const FLOWS=[
+ {t:"1 · New Go backend project → GitHub",d:"From empty folder to a pushed repo.",s:[
+   ["Create and enter the folder","mkdir clinic; cd clinic"],
+   ["Start the module (your real path)","go mod init github.com/you/clinic"],
+   ["Add a .gitignore and .env.example","'bin/`n.env' | Out-File .gitignore"],
+   ["Write a minimal main.go, then run it","go run ."],
+   ["Init, commit","git init; git add .; git commit -m \"Initial commit\""],
+   ["Create the GitHub repo and push","gh repo create clinic --private --source=. --push"]]},
+ {t:"2 · Run Go backend + PostgreSQL locally",d:"Everyday dev loop.",s:[
+   ["Start Postgres","Start-Service postgresql-x64-16   #  sudo systemctl start postgresql"],
+   ["Export config for this shell","$env:DATABASE_URL=\"postgres://clinic_app:secret@localhost:5432/clinic\""],
+   ["Apply migrations","migrate -path db/migrations -database \"$env:DATABASE_URL\" up"],
+   ["Run with live reload","air    #  or: go run ."],
+   ["Smoke-test","curl -i http://localhost:8080/healthz"]]},
+ {t:"3 · Create a database, user and schema",d:"One-time database setup.",s:[
+   ["Connect as admin","psql -U postgres -h localhost"],
+   ["Create the database","CREATE DATABASE clinic;"],
+   ["Create the app login","CREATE USER clinic_app WITH PASSWORD 'secret';"],
+   ["Grant rights","GRANT ALL PRIVILEGES ON DATABASE clinic TO clinic_app;"],
+   ["Connect as the app user and verify","\\c clinic clinic_app   then   \\dt"]]},
+ {t:"4 · Create and run a migration",d:"Evolve the schema safely.",s:[
+   ["Create the up/down pair","migrate create -ext sql -dir db/migrations -seq add_payments"],
+   ["Write the SQL in the .up.sql (and the reverse in .down.sql)","# edit the two files"],
+   ["Apply it","migrate -path db/migrations -database \"$env:DATABASE_URL\" up"],
+   ["Confirm","migrate … version   and   psql … -c \"\\d payments\""],
+   ["If it fails (dirty): fix schema, then","migrate … force <prev> ; migrate … up"]]},
+ {t:"5 · Debug 'backend can't reach Postgres'",d:"Work from the outside in.",s:[
+   ["Is Postgres up and listening?","pg_isready -h localhost -p 5432"],
+   ["Can you connect with the app's exact URL?","psql \"$env:DATABASE_URL\" -c \"SELECT 1;\""],
+   ["Right host? (Docker: use the db SERVICE name, not localhost)","# check DATABASE_URL host"],
+   ["Firewall/port reachable?","Test-NetConnection localhost -Port 5432"],
+   ["Read the app's startup log for the real error","Get-Content app.log -Tail 50"]]},
+ {t:"6 · Test API endpoints",d:"Exercise the main verbs.",s:[
+   ["GET a list","curl -i http://localhost:8080/patients"],
+   ["POST JSON","curl -X POST …/patients -H \"Content-Type: application/json\" -d '{\"name\":\"Abebe\"}'"],
+   ["Call a protected route","curl -H \"Authorization: Bearer $env:TOKEN\" …/me"],
+   ["Check just the status code","curl -s -o NUL -w \"%{http_code}\" …/patients"]]},
+ {t:"7 · Back up and restore Postgres",d:"Practise the restore, not just the backup.",s:[
+   ["Back up (compressed custom format)","pg_dump -U postgres -d clinic -Fc -f clinic.dump"],
+   ["Create a scratch DB to test into","createdb -U postgres clinic_restore_test"],
+   ["Restore into it","pg_restore -U postgres -d clinic_restore_test clinic.dump"],
+   ["Verify row counts match, then drop the scratch DB","dropdb -U postgres clinic_restore_test"]]},
+ {t:"8 · Containerise with Docker Compose",d:"Whole stack, one command.",s:[
+   ["Write a multi-stage Dockerfile (build → distroless) and docker-compose.yml (api + db)","# edit files"],
+   ["Build and start in the background","docker compose up -d --build"],
+   ["Run migrations (one-off or on start)","docker compose exec api migrate … up"],
+   ["Tail logs / open a shell","docker compose logs -f api"],
+   ["Tear down (keep data: no -v)","docker compose down"]]},
+ {t:"9 · Prepare and deploy",d:"Ship and be able to undo.",s:[
+   ["Build a static production binary","CGO_ENABLED=0 go build -ldflags \"-s -w\" -o bin/app ./cmd/server"],
+   ["Set production env on the host (not in git)","# /etc/clinic/clinic.env"],
+   ["Run as a restart-on-boot service","sudo systemctl enable --now clinic"],
+   ["Put HTTPS in front","caddy reverse-proxy --from clinic.com --to :8080"],
+   ["Health check + schedule backups","curl -fsS …/healthz ;  cron: pg_dump nightly"],
+   ["If it breaks: roll back to the last tag","git checkout <tag>; rebuild; systemctl restart clinic"]]}
+];
+
+// ---------------- render ----------------
+const $=s=>document.querySelector(s);
+const main=$("#main"), nav=$("#nav"), q=$("#q"), countEl=$("#count");
+let os="ps", lv=0, mem=0, cat="ALL", query="";
+
+CATS.forEach(([id,label],i)=>{
+  const b=document.createElement("button");
+  b.textContent=(id==="W"||id==="Z")?label:id+" · "+label.split(" ")[0];
+  if(id==="W")b.textContent="Workflows"; if(id==="Z")b.textContent="★ Cheat sheet";
+  b.dataset.cat=id; b.setAttribute("aria-pressed", i===0?"false":"false");
+  nav.appendChild(b);
+});
+const allBtn=document.createElement("button");
+allBtn.textContent="All"; allBtn.dataset.cat="ALL"; allBtn.setAttribute("aria-pressed","true");
+nav.insertBefore(allBtn, nav.firstChild);
+
+function copyBtn(text){
+  const w=document.createElement("div"); w.className="codewrap";
+  const pre=document.createElement("pre"); pre.textContent=text;
+  const b=document.createElement("button"); b.className="copy"; b.type="button"; b.textContent="Copy";
+  b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(text);}catch(e){
+      const r=document.createRange(); r.selectNodeContents(pre);
+      const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try{document.execCommand("copy");}catch(_){ } sel.removeAllRanges();
+    }
+    b.textContent="Copied ✓"; b.classList.add("ok");
+    setTimeout(()=>{b.textContent="Copy"; b.classList.remove("ok");},1400);
+  });
+  w.appendChild(pre); w.appendChild(b); return w;
+}
+function cmdText(o){ return (os==="linux" && o.l) ? o.l : o.c; }
+
+function card(o){
+  const c=document.createElement("div"); c.className="card";
+  const meta=document.createElement("div"); meta.className="meta";
+  const lvb=document.createElement("span"); lvb.className="lv lv"+o.lv;
+  lvb.textContent=o.lv===1?"Everyday":o.lv===2?"Intermediate":"Advanced";
+  meta.appendChild(lvb);
+  const star=document.createElement("span"); star.className="star"; star.textContent="★ memorize"; star.hidden=!o.m;
+  meta.appendChild(star);
+  if(os==="linux" && o.l){const t=document.createElement("span");t.className="k";t.textContent="Linux/macOS";meta.appendChild(t);}
+  c.appendChild(meta);
+  c.appendChild(copyBtn(cmdText(o)));
+  const p=document.createElement("p"); p.className="purpose"; p.textContent=o.d; c.appendChild(p);
+
+  const extra=[["When",o.when],["Result",o.r],["Flags",o.f],["Related",o.rel]].filter(x=>x[1]);
+  if(extra.length || o.ex || o.w){
+    const d=document.createElement("details");
+    const sm=document.createElement("summary"); d.appendChild(sm);
+    const f=document.createElement("div"); f.className="fields";
+    extra.forEach(([k,v])=>{const row=document.createElement("div");const kk=document.createElement("span");kk.className="k";kk.textContent=k;row.appendChild(kk);row.appendChild(document.createTextNode(v));f.appendChild(row);});
+    if(o.w){const row=document.createElement("div");row.className="warn";const kk=document.createElement("span");kk.className="k";kk.textContent="Caution";row.appendChild(kk);row.appendChild(document.createTextNode(o.w));f.appendChild(row);}
+    d.appendChild(f);
+    if(o.ex){const kk=document.createElement("div");kk.className="k";kk.textContent="Example";kk.style.margin="8px 2px 2px";d.appendChild(kk);const ew=copyBtn(o.ex);ew.classList.add("exwrap");d.appendChild(ew);}
+    c.appendChild(d);
+  }
+  return c;
+}
+
+function matches(o){
+  if(lv && o.lv!==lv) return false;
+  if(mem && !o.m) return false;
+  if(query){
+    const hay=(o.c+" "+(o.l||"")+" "+o.d+" "+(o.ex||"")+" "+(o.rel||"")+" "+(o.f||"")+" "+(o.when||"")).toLowerCase();
+    if(!query.split(/\s+/).every(t=>hay.includes(t))) return false;
+  }
+  return true;
+}
+
+function renderCommands(){
+  let n=0;
+  const cats = cat==="ALL" ? CATS.filter(c=>c[0]!=="W"&&c[0]!=="Z").map(c=>c[0]) : [cat];
+  cats.forEach(id=>{
+    const list=CMD.filter(o=>o.cat===id && matches(o));
+    if(!list.length) return;
+    const h=document.createElement("div"); h.className="cat-h";
+    h.textContent=CATS.find(c=>c[0]===id)[1]; main.appendChild(h);
+    list.forEach(o=>{main.appendChild(card(o)); n++;});
+  });
+  return n;
+}
+
+function renderFlows(){
+  FLOWS.forEach(fl=>{
+    const box=document.createElement("div"); box.className="flow";
+    const h=document.createElement("h3"); h.textContent=fl.t; box.appendChild(h);
+    const d=document.createElement("p"); d.className="fd"; d.textContent=fl.d; box.appendChild(d);
+    fl.s.forEach(([label,code],i)=>{
+      const st=document.createElement("div"); st.className="step";
+      const n=document.createElement("div"); n.className="n"; n.textContent=i+1; st.appendChild(n);
+      const sc=document.createElement("div"); sc.className="sc";
+      const t=document.createElement("p"); t.className="st"; t.textContent=label; sc.appendChild(t);
+      sc.appendChild(copyBtn(code)); st.appendChild(sc); box.appendChild(st);
+    });
+    main.appendChild(box);
+  });
+}
+
+function renderCheat(){
+  const wrap=document.createElement("div"); wrap.className="flow cheat";
+  const h=document.createElement("h3"); h.textContent="★ Memorize these"; wrap.appendChild(h);
+  const d=document.createElement("p"); d.className="fd"; d.textContent="The commands you'll reach for daily. Everything else, look up above."; wrap.appendChild(d);
+  const tbl=document.createElement("table"); const tb=document.createElement("tbody");
+  CMD.filter(o=>o.m).forEach(o=>{
+    const tr=document.createElement("tr");
+    const td1=document.createElement("td"); const code=document.createElement("span"); code.className="mono"; code.textContent=cmdText(o); td1.appendChild(code);
+    const td2=document.createElement("td"); td2.textContent=o.d;
+    tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+  });
+  tbl.appendChild(tb); wrap.appendChild(tbl); main.appendChild(wrap);
+  const hint=document.createElement("p"); hint.className="hint"; hint.textContent="Tip: switch PowerShell / Linux at the top to copy the right variant."; main.appendChild(hint);
+}
+
+function render(){
+  main.innerHTML="";
+  let shown=0;
+  if(cat==="W"){ renderFlows(); countEl.textContent=FLOWS.length+" workflows"; return; }
+  if(cat==="Z"){ renderCheat(); countEl.textContent=CMD.filter(o=>o.m).length+" to memorize"; return; }
+  shown=renderCommands();
+  if(cat==="ALL" && !query && !lv && !mem){
+    const sep=document.createElement("div"); sep.className="cat-h"; sep.textContent="Workflows"; main.appendChild(sep); renderFlows();
+    const sep2=document.createElement("div"); sep2.className="cat-h"; sep2.textContent="Quick cheat sheet"; main.appendChild(sep2); renderCheat();
+  }
+  if(shown===0){const e=document.createElement("div");e.className="empty";e.textContent="No commands match. Clear the search or filters.";main.appendChild(e);}
+  countEl.textContent=shown+" command"+(shown===1?"":"s");
+}
+
+q.addEventListener("input",()=>{query=q.value.trim().toLowerCase(); if(query && (cat==="W"||cat==="Z")){cat="ALL";syncNav();} render();});
+function syncNav(){[...nav.children].forEach(b=>b.setAttribute("aria-pressed", b.dataset.cat===cat?"true":"false"));}
+nav.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return; cat=b.dataset.cat; syncNav(); scrollTo(0,0); render();});
+function segHandler(id,fn){const g=$(id);g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...g.children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");fn(b);render();});}
+segHandler("#os",b=>{os=b.dataset.os;});
+segHandler("#lvf",b=>{lv=+b.dataset.lv;});
+segHandler("#memf",b=>{mem=+b.dataset.mem;});
+
+render();
+}
+</script>
